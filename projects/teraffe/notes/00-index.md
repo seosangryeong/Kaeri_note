@@ -81,7 +81,7 @@ description: 다리 길이를 바꾸는 바퀴형 고소작업로봇 Teraffe의 
 
 강화학습은 Isaac Lab에서 따로 했다. 정책이 다리 높이·조향·바퀴 속도를 직접 정해 거친 지형 위 목표 지점까지 가도록 학습했다. 수평은 유지하지만 목표 도착은 아직 못 했다(평균 1.5 m 남음, [강화학습 주행](09-rl-navigation.md)).
 
-MuJoCo에서는 실제 로봇 URDF로 모델을 다시 만들어 조이스틱 제어기를 지형 위에서 다시 튜닝했고([MuJoCo 모델과 조이스틱 제어](10-mujoco-sim.md)), MuJoCo Warp로 GPU 병렬 강화학습을 했다([MuJoCo 강화학습](11-mujoco-rl.md)). 이어서 전진·횡이동·회전·높이 명령을 따르는 전방향 주행으로 바꿔 8종 지형 커리큘럼을 통과했다([MuJoCo 전방향 주행 강화학습](12-mujoco-loco.md)).
+MuJoCo에서는 실제 로봇 URDF로 모델을 다시 만들어 조이스틱 제어기를 지형 위에서 다시 튜닝했고([MuJoCo 모델과 조이스틱 제어](10-mujoco-sim.md)), MuJoCo Warp로 GPU 병렬 강화학습을 했다([MuJoCo 강화학습](11-mujoco-rl.md)). 이어서 전진·횡이동·회전·높이 명령을 따르는 전방향 주행으로 바꿔 8종 지형 커리큘럼을 통과했다([MuJoCo 전방향 주행 강화학습](12-mujoco-loco.md)). 새 로봇 모델로 학습한 계단 정책은 다시 학습하지 않고 Isaac Sim에서도 같은 계단을 올랐다([sim2sim](13-mujoco-sim2sim.md), 2026-12-01 추가).
 
 ## 로봇 구조
 
@@ -130,6 +130,7 @@ MuJoCo에서는 실제 로봇 URDF로 모델을 다시 만들어 조이스틱 �
 | MuJoCo 1 | [MuJoCo 모델과 조이스틱 제어](10-mujoco-sim.md) | URDF → MuJoCo, 지형 공원, 애커만·게걸음·회전·수평 재튜닝 |
 | MuJoCo 2 | [MuJoCo 강화학습 (GPU 병렬)](11-mujoco-rl.md) | Warp 4096 환경, 명령 추종, 리워드 v5, 성과 기반 커리큘럼 |
 | MuJoCo 3 | [MuJoCo 전방향 주행 강화학습](12-mujoco-loco.md) | 스워브 IK + 잔차, 접촉 문제 원인 3가지, 8단계 커리큘럼 통과, 미학습 지형 평가 |
+| MuJoCo 4 | [sim2sim (MuJoCo → Isaac Sim)](13-mujoco-sim2sim.md) | MuJoCo 계단 정책을 Isaac Sim 5.1에서 재학습 없이 실행, 맞춘 항목과 절차, 드라이브 설정 원인 3가지 (2026-12-01 추가) |
 
 ## 사용한 알고리즘
 
