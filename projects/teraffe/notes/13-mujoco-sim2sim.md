@@ -145,6 +145,7 @@ python sim2sim/isaaclab/run_policy.py --export rl/runs/deploy/<name> --scenario 
 # 화면으로 보기: --headless 대신 --realtime   /  사진: --headless --enable_cameras --snapshot <파일 앞부분>
 ```
 
+- 화면으로 볼 때 카메라는 처음에 로봇 쪽으로 한 번만 맞추고, 이후에는 마우스로 자유롭게 움직인다. 로봇을 따라가게 하려면 `--follow`를 붙인다(2026-12-02 추가).
 - 시나리오(`scenarios.py`)는 두 쪽이 같은 파일을 쓴다.
   - 계단 박스 목록(x 시작, x 끝, 윗면 높이)
   - 출발 위치(첫 단 1.2 m 앞, 계단을 바라봄)
