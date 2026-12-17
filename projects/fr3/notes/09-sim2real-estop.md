@@ -14,6 +14,9 @@ toc: true
 
 ## 실물 연결 구조
 
+![실물 실험 장면](assets/estop-real-setup.jpg)
+*실물 실험 장면과 손목 카메라. 정책은 손목 D435i의 깊이·컬러 영상과 로봇 상태만 보고 프레임 위의 버튼을 찾는다.*
+
 시뮬레이션 정책을 실물에서 그대로 실행하려고, 정책을 한 폴더로 내보내고 실물 쪽 코드가 같은 입력을 만들게 했다. 코드는 Isaac Lab 태스크 폴더 안 `sim2real/`에 있다.
 
 ![실물 연결 구조](assets/estop-real-architecture.png)
