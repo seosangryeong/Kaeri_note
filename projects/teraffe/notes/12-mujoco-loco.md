@@ -1131,6 +1131,34 @@ LoNG 논문(통합 휴머노이드 보행·내비게이션·시선 학습)의 �
 
 결과는 학습이 끝난 뒤 추가한다.
 
+**nav_v2 지형 변경 (2026-12-22 추가):** MuJoCo 뷰어로 nav_v1 맵을 확인해 보니 세 가지가 문제였다. 통로가 좁았고, 목표가 대부분 직선으로 갈 수 있는 곳에 놓였으며, 벽 높이(1.4 m)가 벽을 넘어가는 이상한 행동을 막기에 부족해 보였다. 그래서 다음처럼 바꿨다.
+
+| 항목 | nav_v1 | nav_v2 |
+|---|---|---|
+| 칸 크기 / 미로 크기 | 3.6 m / 18 m | 4.5 m / 22.5 m |
+| 벽 높이 | 1.4 m | 3.0 m |
+| 목표까지 최대 칸 거리 (L6) | 6칸 | 8칸 |
+| 돌아가야 하는 목표 | 없음 (거리 범위 안에서 무작위) | 확률 0.9 × 레벨 난이도로, 미로 경로가 칸 중심 직선거리의 1.6배 이상인 칸만 고른다 |
+| 시간 제한 최대 / 에피소드 | 110초 / 120초 | 150초 / 160초 |
+
+![nav_v2 미로 지형, 파란 점선은 최단 미로 경로](assets/mujoco-nav-maps-v2.png)
+
+nav_v2는 nav_v1이 끝나면 그 가중치에서 이어서 학습한다(`--init`, 옵티마이저와 커리큘럼은 새로 시작). 당시 nav_v1은 3962회 반복에서 레벨 3, 도착 성공률 0.54–0.68이었다.
+
+**MuJoCo에서 맵과 정책 보기:** `rl/.venv/bin/python rl/play_nav.py [--level 4] [--checkpoint latest]`
+
+| 키 | 동작 |
+|---|---|
+| 방향키 | 키보드로 몸체 속도 조절 |
+| `[` / `]` | 회전 |
+| Backspace | 정지 |
+| N | 새 맵 |
+| G | 새 목표 |
+| PageUp / PageDown | 레벨 변경 |
+| P | 정책과 키보드 전환 |
+
+목표는 빨간 기둥(도착하면 초록)으로, 목표까지의 직선 방향은 빨간 선으로 표시된다. 코드 커밋은 `1173087` "Nav viewer (play_nav.py ...) and nav_v2: 4.5 m cells, 3 m walls, detour goals"이다.
+
 **코드:** Teraffe_mujoco 커밋 `77a4247` "Goal navigation (LoNG-style): maze+stairs terrain, nav env mode, horizon-split PPO with two critics; nav_v1 profile".
 - 지형: `rl/teraffe_rl/mdp/nav_terrain.py`
 - 학습기: `rl/teraffe_rl/nav_ppo.py`, `rl/teraffe_rl/nav_train.py`
