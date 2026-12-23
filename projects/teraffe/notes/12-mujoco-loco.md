@@ -1215,6 +1215,17 @@ nav_v1, v2의 앞쪽 높이맵은 실제 센서와 맞지 않았다. 로봇 뒤 
 | 실험 | 설정 | 상태 |
 |---|---|---|
 | nav_v3 (뎁스 카메라 + 계단 에피소드) | 4096 환경, 6000회 반복, nav_v2 가중치에서 시작 | 2026-12-23 학습 시작 (약 16.5시간 예정). 결과는 끝난 뒤 추가한다 |
+| nav_v3b (nav_v3 + 경로 진행 리워드 + 계단 커리큘럼) | nav_v3와 같음 | 2026-12-23 학습 시작 (약 12.6시간 예정) |
+
+**nav_v3b로 교체 (2026-12-23 추가):** 계단을 피하면 안 되고, 갈 수 있는 길이면 계단으로라도 가야 한다. 그래서 nav_v3를 162회 반복에서 멈추고(`_stopped_progress`로 이름만 바꿔 보존) 다음 두 가지를 더했다.
+
+| 추가 항목 | 내용 |
+|---|---|
+| 경로 진행 리워드 `nav_progress` (도달 갈래, 가중치 1) | 미로 최단 경로를 따라 잰 남은 거리가 에피소드 최저치를 새로 갱신할 때만, 줄어든 거리(m/s)를 준다. 남은 거리 = 최단 경로상 다음 칸 문(공유 변의 가운데)까지의 거리 + 칸 수 × 칸 크기 + 목표 오프셋. 리워드 계산에만 쓰는 특권 정보이고, 정책에는 경로를 주지 않는다. 계단이 최단 경로에 있으면 계단을 지나야 리워드가 늘어난다 |
+| 계단 커리큘럼 `nav_curriculum_stairs` | 레벨 승급과 강등을 계단 에피소드의 도착률로만 판정한다. 계단을 피해서는 다음 레벨로 갈 수 없다 |
+
+- 학습 로그에 계단 에피소드 도착률(`Nav/stair_success_per_episode`)과 같은 층 에피소드 도착률(`Nav/flat_success_per_episode`)을 따로 남긴다.
+- 코드 커밋은 `0f417be` "nav_v3b: maze-path progress reward and stair-only curriculum so the robot must take the stairs"이다.
 
 **코드 커밋:** `c55227b` "nav_v3: depth-camera actor (ray-traced D435-like image), stair episodes, nav_eval per level with stair breakdown"
 
