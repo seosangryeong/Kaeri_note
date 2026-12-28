@@ -164,7 +164,7 @@ PAGE_SCRIPT = """<script>
   narrow.addEventListener('change', fold);
   fold();
   document.querySelectorAll('.content img').forEach(img => {
-    if (img.closest('a, .gallery')) return;
+    if (img.closest('a, .gallery, .shots')) return;
     const link = document.createElement('a');
     link.href = img.src;
     link.target = '_blank';

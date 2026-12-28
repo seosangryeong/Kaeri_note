@@ -124,12 +124,9 @@ pre code { background: none; padding: 0; }
 .home .gallery figure { width: auto; }
 .home .gallery img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; }
-.shots a { display: block; color: var(--text); }
-.shots a:hover { text-decoration: none; }
-.shots img { width: 100%; aspect-ratio: 16 / 9.5; object-fit: cover; margin: 0; transition: border-color .15s; }
-.shots a:hover img { border-color: var(--accent); }
-.shots a:hover strong { color: var(--accent); }
-.shots span { display: block; margin-top: 5px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+.shots figure { margin: 0; }
+.shots img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin: 0; }
+.shots figcaption { margin-top: 5px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
 .shots strong { display: block; font-size: 14.5px; font-weight: 600; color: var(--text); }
 
 /* ---------- tables ---------- */
@@ -182,9 +179,24 @@ details.explain > .body { padding: 14px 18px 6px; }
   .projects { display: none; }
   .project-strip { display: block; }
 }
+@media (min-width: 1101px) and (max-height: 930px) {
+  .content:has(.home) { padding-top: 16px; padding-bottom: 12px; font-size: 15.5px; line-height: 1.6; }
+  .content:has(.home) .note-head { margin-bottom: 8px; }
+  .content:has(.home) h1 { font-size: 27px; }
+  .home h2:first-of-type { margin: 12px 0 8px; font-size: 20px; }
+  .home p { margin-bottom: 8px; }
+  .home ul { margin-bottom: 8px; }
+  .home .gallery { margin-bottom: 0; }
+  .home .gallery img { aspect-ratio: 16 / 9; }
+  .home .gallery figcaption { font-size: 13px; line-height: 1.4; }
+  .home .gallery .credit { font-size: 11px; }
+  .shots { gap: 10px 14px; }
+  .shots img { aspect-ratio: 3 / 2; }
+  .layout:has(.home) + .site-footer { padding-top: 10px; padding-bottom: 12px; }
+}
 @media (max-width: 1100px) {
   .home { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .shots { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .shots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
   .layout, .layout.no-left, .layout.has-toc { grid-template-columns: minmax(0, 1fr); }
@@ -206,6 +218,7 @@ details.explain > .body { padding: 14px 18px 6px; }
   .gallery figure { width: 100%; }
   .gallery img { width: 100%; height: auto; }
   .home .gallery { grid-template-columns: minmax(0, 1fr); }
+  .home .gallery img { aspect-ratio: 16 / 9; }
   .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
   .project-strip ol { padding: 6px 12px; }
   .content { padding: 20px 16px 40px; }
