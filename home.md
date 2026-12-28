@@ -1,3 +1,6 @@
+<div class="home" markdown="1">
+<div markdown="1">
+
 서상령 · 한국원자력연구원(KAERI) 로봇응용연구실
 
 ## 왜 로봇이 필요한가
@@ -20,3 +23,16 @@
 - [PipeRobot 배관 로봇](piperobot/index.html) · {{period:piperobot}}
 - [Kanake 뱀로봇](kanake/index.html) · {{period:kanake}}
 - [기타 프로젝트](other/index.html) · {{period:other}}
+
+</div>
+<aside class="shots" aria-label="프로젝트 사진">
+<a href="fr3/08-rl-estop.html"><img src="assets/home-fr3-real.jpg" alt="FR3 로봇팔: 비상정지 버튼 실물 실험" style="object-position: 50% 50%" loading="lazy"><span><strong>FR3 로봇팔</strong>비상정지 버튼 실물 실험</span></a>
+<a href="teraffe/00b-hardware-parts.html"><img src="teraffe/assets/teraffe-hw-real-robot.jpg" alt="Teraffe 고소작업로봇: 조립 중인 실물" style="object-position: 50% 25%" loading="lazy"><span><strong>Teraffe 고소작업로봇</strong>조립 중인 실물</span></a>
+<a href="teraffe/12c-mujoco-new-robot.html"><img src="teraffe/assets/mujoco-new-robot-height-scan.jpg" alt="Teraffe 고소작업로봇: 계단 오르기 강화학습" style="object-position: 50% 0%" loading="lazy"><span><strong>Teraffe 고소작업로봇</strong>계단 오르기 강화학습</span></a>
+<a href="piperobot/index.html"><img src="assets/home-pipe-real.jpg" alt="PipeRobot 배관 로봇: 배관에 올린 실물" style="object-position: 50% 50%" loading="lazy"><span><strong>PipeRobot 배관 로봇</strong>배관에 올린 실물</span></a>
+<a href="piperobot/05-curve-test.html"><img src="assets/home-pipe-curve.jpg" alt="PipeRobot 배관 로봇: 곡관 주행 실험" style="object-position: 50% 50%" loading="lazy"><span><strong>PipeRobot 배관 로봇</strong>곡관 주행 실험</span></a>
+<a href="kanake/index.html"><img src="kanake/assets/kaeri-snake.jpg" alt="Kanake 뱀로봇: 뱀로봇 실물" style="object-position: 30% 50%" loading="lazy"><span><strong>Kanake 뱀로봇</strong>뱀로봇 실물</span></a>
+<a href="kanake/06-path-experiments.html"><img src="kanake/assets/target1-sim.jpg" alt="Kanake 뱀로봇: 경로 추종 시뮬레이션" style="object-position: 50% 50%" loading="lazy"><span><strong>Kanake 뱀로봇</strong>경로 추종 시뮬레이션</span></a>
+<a href="other/01-drone.html"><img src="other/assets/isaac-cpm.png" alt="드론 방사선 측정: 방사선 측정 시뮬레이션" style="object-position: 50% 80%" loading="lazy"><span><strong>드론 방사선 측정</strong>방사선 측정 시뮬레이션</span></a>
+</aside>
+</div>
