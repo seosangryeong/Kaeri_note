@@ -47,6 +47,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
 .side a.current .when { color: var(--accent); opacity: .8; }
 
 .content { padding: 32px 48px 64px; max-width: 1180px; min-width: 0; }
+.content > p, .content > ul, .content > ol { max-width: 860px; }
 
 /* ---------- project list (right) ---------- */
 .projects { border-left: 1px solid var(--line); padding: 24px 16px; }
@@ -65,6 +66,8 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
 .toc-title { font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 6px; padding: 0 8px; }
 .page-toc ol, .toc-inline ol { list-style: none; margin: 0; padding: 0; }
 .page-toc a { display: block; padding: 4px 8px; border-radius: 5px; color: var(--muted); font-size: 13.5px; line-height: 1.4; }
+.page-toc .sub a { padding-left: 20px; font-size: 12.5px; }
+.toc-inline .sub a { padding-left: 16px; font-size: 14px; color: var(--muted); }
 .page-toc a:hover { background: var(--soft); color: var(--text); text-decoration: none; }
 .page-toc a.current { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
 .toc-inline { display: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 14px; margin: 0 0 20px; }
@@ -98,7 +101,13 @@ pre code { background: none; padding: 0; }
 
 /* ---------- images ---------- */
 .content img { display: block; max-width: 100%; height: auto; margin: 8px 0 6px; border: 1px solid var(--line); border-radius: 8px; }
-.content img + em, .content p > em:only-child { color: var(--muted); font-size: 14px; }
+.content .zoom { display: block; width: fit-content; max-width: 100%; cursor: zoom-in; }
+.content .zoom:hover { text-decoration: none; }
+.content .zoom img { max-height: 620px; width: auto; }
+.content img + em, .content .zoom + em, .content p > em:only-child { color: var(--muted); font-size: 14px; }
+
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; align-items: start; margin: 0 0 14px; }
+.split > * { min-width: 0; }
 
 /* photo rows on the home page: every photo the same height, width follows its own shape */
 .gallery { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 14px; }
@@ -125,6 +134,7 @@ td:first-child { white-space: nowrap; }
 
 /* problem / cause / fix cards, laid out in a grid */
 .issues { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 16px; margin: 6px 0 24px; }
+.issues > * { min-width: 0; }
 .admonition.issue { background: #fff; border: 1px solid var(--line); margin: 0; padding: 20px 24px 18px; }
 .admonition.issue .admonition-title { font-size: 16.5px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
 .admonition.issue p { margin: 0 0 12px; font-size: 15.5px; line-height: 1.7; padding-left: 52px; }
@@ -160,9 +170,13 @@ details.explain > .body { padding: 14px 18px 6px; }
   .layout, .layout.no-left, .layout.has-toc { grid-template-columns: minmax(0, 1fr); }
   .sidebar { border-right: 0; border-bottom: 1px solid var(--line); padding: 8px 16px; }
   .sidebar .sticky { position: static; }
-  .side summary { display: block; cursor: pointer; font-weight: 600; padding: 8px 4px; }
+  .side summary { display: flex; justify-content: space-between; cursor: pointer; font-weight: 600; padding: 8px 4px; list-style: none; }
+  .side summary::-webkit-details-marker { display: none; }
+  .side summary::after { content: "펼치기 +"; font-weight: 500; font-size: 14px; color: var(--muted); }
+  .side[open] summary::after { content: "접기 −"; }
   .content { padding: 24px 20px 48px; }
-  .issues { grid-template-columns: 1fr; }
+  .issues, .split { grid-template-columns: minmax(0, 1fr); }
+  .split { gap: 0; }
   .admonition.issue { padding: 18px 18px 16px; }
 }
 @media (max-width: 600px) {

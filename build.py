@@ -21,8 +21,8 @@ Besides normal Markdown (tables, lists, code), notes can use:
     !!! summary "한 줄 요약"          coloured box
     !!! issue "제목"                 problem / cause / fix card (consecutive
         **문제** ...                 cards are laid out side by side)
-    !!! lesson "배운 점"             outlined box
-    toc: true (in the header)        page table of contents from the ## headings, in its own
+    !!! lesson "제목"                outlined box
+    toc: true (in the header)        page table of contents from the ## and ### headings, in its own
                                      column left of the project list (folds to the top on narrow screens)
     ??? 원리: 제목                    fold-out explanation, closed by default
         (indented Markdown)
@@ -46,7 +46,7 @@ SITE_PATH = '/Kaeri_note/'
 FONT = ('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/'
         'pretendardvariable-dynamic-subset.min.css')
 CSS_VERSION = hashlib.md5((ROOT / 'styles.css').read_bytes()).hexdigest()[:8]
-EXTENSIONS = ['tables', 'attr_list', 'admonition', 'fenced_code', 'sane_lists', 'toc']
+EXTENSIONS = ['tables', 'attr_list', 'admonition', 'fenced_code', 'sane_lists', 'toc', 'md_in_html']
 
 # Order in the right-hand list (most recent first).
 # slug = folder under projects/ and on the site, period = shown on the home page and the
@@ -74,11 +74,12 @@ def render(text):
 
 
 def page_toc(body):
-    """Links to the h2 sections of a rendered note."""
+    """Links to the h2 and h3 sections of a rendered note."""
     items = ''
-    for anchor, inner in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body, flags=re.S):
+    for level, anchor, inner in re.findall(r'<h([23]) id="([^"]+)">(.*?)</h\1>', body, flags=re.S):
         label = re.sub(r'<[^>]+>', '', inner).strip()
-        items += f'<li><a href="#{anchor}">{label}</a></li>'
+        sub = ' class="sub"' if level == '3' else ''
+        items += f'<li{sub}><a href="#{anchor}">{label}</a></li>'
     return f'<ol>{items}</ol>' if items else ''
 
 
@@ -137,15 +138,45 @@ TOC_SCRIPT = """<script>
   const links = [...document.querySelectorAll('.page-toc a')];
   const heads = links.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
   if (!heads.length) return;
+  const box = document.querySelector('.page-toc .sticky');
   const mark = () => {
     let cur = heads[0];
     for (const h of heads) if (h.getBoundingClientRect().top < 120) cur = h;
-    links.forEach(a => a.classList.toggle('current', decodeURIComponent(a.hash.slice(1)) === cur.id));
+    links.forEach(a => {
+      const on = decodeURIComponent(a.hash.slice(1)) === cur.id;
+      if (on && !a.classList.contains('current') && box.clientHeight) {
+        const top = a.getBoundingClientRect().top - box.getBoundingClientRect().top;
+        if (top < 0 || top > box.clientHeight - 40) box.scrollTop += top - box.clientHeight / 2;
+      }
+      a.classList.toggle('current', on);
+    });
   };
   document.addEventListener('scroll', mark, {passive: true});
   mark();
 })();
 </script>"""
+
+PAGE_SCRIPT = """<script>
+(() => {
+  const side = document.querySelector('.side');
+  const narrow = matchMedia('(max-width: 900px)');
+  const fold = () => { if (side) side.open = !narrow.matches; };
+  narrow.addEventListener('change', fold);
+  fold();
+  document.querySelectorAll('.content img').forEach(img => {
+    if (img.closest('a, .gallery')) return;
+    const link = document.createElement('a');
+    link.href = img.src;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.className = 'zoom';
+    link.title = '원본 크기로 보기';
+    img.replaceWith(link);
+    link.append(img);
+  });
+})();
+</script>"""
+
 
 def project_list(current, up):
     """Right-hand list of projects. `up` is '' on the home page, '../' inside a project."""
@@ -203,6 +234,7 @@ def page(*, title, description, body, left, current, up, when='', toc=''):
 </div></nav>
 </div>
 <footer class="site-footer">seosangryeong · {SITE_TITLE}</footer>
+{PAGE_SCRIPT}
 {toc_script}
 </body>
 </html>

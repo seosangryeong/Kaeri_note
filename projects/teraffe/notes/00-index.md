@@ -131,6 +131,9 @@ MuJoCo에서는 실제 로봇 URDF로 모델을 다시 만들어 조이스틱 �
 | MuJoCo 1 | [MuJoCo 모델과 조이스틱 제어](10-mujoco-sim.md) | URDF → MuJoCo, 지형 공원, 애커만·게걸음·회전·수평 재튜닝 |
 | MuJoCo 2 | [MuJoCo 강화학습 (GPU 병렬)](11-mujoco-rl.md) | Warp 4096 환경, 명령 추종, 리워드 v5, 성과 기반 커리큘럼 |
 | MuJoCo 3 | [MuJoCo 전방향 주행 강화학습](12-mujoco-loco.md) | 스워브 IK + 잔차, 접촉 문제 원인 3가지, 8단계 커리큘럼 통과, 미학습 지형 평가 |
+| MuJoCo 3-2 | [계단 내리막·고속 분석](12b-mujoco-loco-analysis.md) | 정책이 쓰는 입력, 고속 회전·급정지 자세, 내리막 비교, 착지 충격 |
+| MuJoCo 3-3 | [새 로봇 계단 오르기](12c-mujoco-new-robot.md) | 지지팔·큰 바퀴 모델, 다리를 들어 계단 오르기, 앞쪽 높이 지도 |
+| MuJoCo 3-4 | [미로 내비게이션](12d-mujoco-nav.md) | 미로와 계단 지나 목적지 찾기, 두 critic, 교사-학생 증류 |
 | MuJoCo 4 | [sim2sim (MuJoCo → Isaac Sim)](13-mujoco-sim2sim.md) | MuJoCo 계단 정책을 Isaac Sim 5.1에서 재학습 없이 실행, 맞춘 항목과 절차, 드라이브 설정 원인 3가지 (2026-12-01 추가) |
 
 ## 사용한 알고리즘
