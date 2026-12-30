@@ -37,7 +37,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
 .layout.no-left { grid-template-columns: minmax(0, 1fr) var(--rail); }
 .sidebar { border-right: 1px solid var(--line); padding: 24px 16px; }
 .sidebar .sticky { position: sticky; top: 76px; }
-.side summary { display: none; }
+.side > summary { display: none; }
 .side ol { list-style: none; margin: 0; padding: 0; }
 .side li { margin: 0 0 2px; }
 .side a { display: block; padding: 7px 10px; border-radius: 6px; color: var(--text); font-size: 15px; line-height: 1.45; }
@@ -45,6 +45,13 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
 .side a .when { display: block; font-size: 12.5px; color: var(--muted); margin-top: 1px; }
 .side a.current { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .side a.current .when { color: var(--accent); opacity: .8; }
+.group { margin: 0 0 6px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; padding: 7px 10px; border-radius: 6px; font-size: 15px; font-weight: 600; line-height: 1.45; list-style: none; }
+.group > summary::-webkit-details-marker { display: none; }
+.group > summary::after { content: "+"; font-weight: 500; color: var(--muted); }
+.group[open] > summary::after { content: "−"; }
+.group > summary:hover { background: var(--soft); }
+.group > ol { margin: 2px 0 8px 10px; padding-left: 6px; border-left: 1px solid var(--line); }
 
 .content { padding: 32px 48px 64px; max-width: 1180px; min-width: 0; }
 .content > p, .content > ul, .content > ol { max-width: 860px; }
@@ -202,10 +209,10 @@ details.explain > .body { padding: 14px 18px 6px; }
   .layout, .layout.no-left, .layout.has-toc { grid-template-columns: minmax(0, 1fr); }
   .sidebar { border-right: 0; border-bottom: 1px solid var(--line); padding: 8px 16px; }
   .sidebar .sticky { position: static; }
-  .side summary { display: flex; justify-content: space-between; cursor: pointer; font-weight: 600; padding: 8px 4px; list-style: none; }
-  .side summary::-webkit-details-marker { display: none; }
-  .side summary::after { content: "펼치기 +"; font-weight: 500; font-size: 14px; color: var(--muted); }
-  .side[open] summary::after { content: "접기 −"; }
+  .side > summary { display: flex; justify-content: space-between; cursor: pointer; font-weight: 600; padding: 8px 4px; list-style: none; }
+  .side > summary::-webkit-details-marker { display: none; }
+  .side > summary::after { content: "펼치기 +"; font-weight: 500; font-size: 14px; color: var(--muted); }
+  .side[open] > summary::after { content: "접기 −"; }
   .content { padding: 24px 20px 48px; }
   .issues, .split { grid-template-columns: minmax(0, 1fr); }
   .split { gap: 0; }

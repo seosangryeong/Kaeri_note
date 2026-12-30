@@ -27,7 +27,7 @@ Besides normal Markdown (tables, lists, code), notes can use:
     ??? 원리: 제목                    fold-out explanation, closed by default
         (indented Markdown)
 
-Pages are ordered by file name. 00-index.md becomes index.html.
+Pages are ordered by file name, or by GROUPS below. 00-index.md becomes index.html.
 """
 from html import escape
 from pathlib import Path
@@ -63,6 +63,22 @@ PROJECTS = [
     {'slug': 'other', 'name': '기타 프로젝트',
      'period': '2023.06 – 2026.02', 'collection': True},
 ]
+
+# Sidebar groups, in display order: (group name, note file names without .md). Only the group of the
+# open page starts unfolded. A project that is not listed here keeps a flat list, and a note missing
+# from its project's groups is listed below them.
+GROUPS = {
+    'teraffe': [
+        ('개요', ['00-index', '00b-hardware-parts']),
+        ('실제 로봇', ['06-real-hardware', '07-real-lift']),
+        ('시뮬레이션 제어', ['01-sim-drive', '02-sim-leveling', '03-sim-supportarm-llm', '04-sim-panda',
+                      '05-sim-valve', '10-mujoco-sim']),
+        ('강화학습 · 주행과 계단', ['09-rl-navigation', '11-mujoco-rl', '12-mujoco-loco',
+                           '12b-mujoco-loco-analysis', '12c-mujoco-new-robot', '13-mujoco-sim2sim']),
+        ('강화학습 · 미로 길 찾기', ['12d-mujoco-nav', '12e-mujoco-nav-framework',
+                            '12f-mujoco-nav-rl-methods']),
+    ],
+}
 
 
 # ---------- Markdown ----------
@@ -241,13 +257,20 @@ def page(*, title, description, body, left, current, up, when='', toc=''):
 '''
 
 
-def left_nav(notes, name):
-    nav = ''
+def left_nav(notes, name, slug):
+    items = {}
     for other, m, _ in notes:
         label = escape(m.get('nav', m['title']))
         current = ' class="current" aria-current="page"' if other == name else ''
-        nav += f'<li><a href="{other}"{current}>{label}</a></li>'
-    return nav
+        items[other] = f'<li><a href="{other}"{current}>{label}</a></li>'
+    nav = ''
+    for title, stems in GROUPS.get(slug, []):
+        names = [html_name(stem) for stem in stems]
+        unfold = ' open' if name in names else ''
+        links = ''.join(items.pop(n) for n in names)
+        nav += (f'<li><details class="group"{unfold}><summary>{escape(title)}</summary>'
+                f'<ol>{links}</ol></details></li>')
+    return nav + ''.join(items.values())
 
 
 # ---------- build ----------
@@ -279,7 +302,7 @@ def build_project(project, folder, notes):
         toc = page_toc(body) if meta.get('toc', '').lower() == 'true' else ''
         (out / name).write_text(page(
             title=title, description=meta.get('description', title), body=body,
-            left=left_nav(notes, name), current=project['slug'], up='../',
+            left=left_nav(notes, name, project['slug']), current=project['slug'], up='../',
             when=when, toc=toc), encoding='utf-8')
 
 
