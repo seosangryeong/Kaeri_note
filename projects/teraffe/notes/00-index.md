@@ -135,7 +135,7 @@ MuJoCo에서는 실제 로봇 URDF로 모델을 다시 만들어 조이스틱 �
 | MuJoCo 3-3 | [새 로봇 계단 오르기](12c-mujoco-new-robot.md) | 지지팔·큰 바퀴 모델, 다리를 들어 계단 오르기, 앞쪽 높이 지도 |
 | MuJoCo 3-4 | [미로 내비게이션](12d-mujoco-nav.md) | 미로와 계단 지나 목적지 찾기, 두 critic, 교사-학생 증류 |
 | MuJoCo 3-5 | [미로 정책 전체 구조](12e-mujoco-nav-framework.md) | 최종 정책 nav_v7의 구조와 학습 과정, 본 벽만 아는 교사, DAgger, 그림 정리 (2026-12-29 추가) |
-| MuJoCo 3-6 | [모방 뒤 강화학습 네 방법](12f-mujoco-nav-rl-methods.md) | nav_v7에서 강화학습을 이어 가며 잊지 않게 하는 네 방법의 구조와 차이, 방법별 그림 (2026-12-30 추가) |
+| MuJoCo 3-6 | [강화학습 미세조정 비교](12f-mujoco-nav-rl-methods.md) | nav_v7에서 강화학습을 이어 가며 잊지 않게 하는 네 방법의 구조와 차이, 방법별 그림 (2026-12-30 추가) |
 | MuJoCo 4 | [sim2sim (MuJoCo → Isaac Sim)](13-mujoco-sim2sim.md) | MuJoCo 계단 정책을 Isaac Sim 5.1에서 재학습 없이 실행, 맞춘 항목과 절차, 드라이브 설정 원인 3가지 (2026-12-01 추가) |
 
 ## 사용한 알고리즘
